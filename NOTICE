@@ -1,0 +1,277 @@
+piltz-divisor: the Piltz divisor problem under the Riemann hypothesis, in Lean 4
+Copyright 2026 Touko Ursin
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It includes third-party Lean 4 sources under the Apache License, Version 2.0 (the same LICENSE text) and,
+for source 1, under the MIT License (text below and in LICENSES/MIT-lindelof-rh.txt). Every file taken or
+adapted from elsewhere says so in its header: source repository, commit, copyright, licence, and whether
+and how it was changed. Changes were made in November 2026.
+
+1. anaxia-research/lindelof-rh
+   https://github.com/anaxia-research/lindelof-rh
+   commit 33c7ae7ef543a806e7654f534b762bb606539919
+   Copyright (c) 2026 anaxia. MIT License. (Its NOTICE, reproduced below, names Deep Bhattacharjee and
+   Ushashi Bhattacharya as copyright holders.)
+
+   - Piltz/Lindelof/ZetaBound.lean: its LiouvilleEnergyRH/Mertens/ZetaBound.lean, whole file. Changed for
+     Lean 4.36.0 / Mathlib fc4f59e5: module renamed, one proof step in abel_eq; no statement.
+   - Piltz/Lindelof/Disk.lean: the lemma zeta_norm_on_disk of its LiouvilleEnergyRH/Mertens/Main.lean,
+     unchanged (the other lemma of that file is from source 2).
+   - Piltz/Lindelof/Strip.lean: its LiouvilleEnergyRH/Lindelof/Strip.lean, whole file. Imports replaced by
+     the three files needed; statements and proofs unchanged.
+   - Piltz/Lindelof/Hadamard.lean: its LiouvilleEnergyRH/Lindelof/Main.lean, whole file. Module renamed,
+     import path changed; statements and proofs unchanged.
+   - Piltz/Strip/Apriori.lean (a file of this project): the Abel-integral part, up to and including
+     norm_riemannZeta_le_quarter, is adapted from its LiouvilleEnergyRH/Mertens/ZetaBound.lean and
+     LiouvilleEnergyRH/Lindelof/Strip.lean (namespace changed, final bounds restated).
+   - Piltz/Converse/ThreeLines.lean (a file of this project): the lemmas gauss_le, norm_gauss_le,
+     zeta_le_on_strip, one_add_le, three_add_le, the three-lines proof body of lindelof_three_lines and the
+     compactness argument in strip_of_rightBound are adapted from its LiouvilleEnergyRH/Lindelof/Main.lean
+     and Strip.lean (the zero-free hypothesis is replaced by a bound to the right of the critical line).
+   - Not included: the rest of that repository (LiouvilleEnergyRH/Mertens/Contour.lean, the rest of
+     Mertens/Main.lean, Closure.lean, ChowlaRH/, its copies of Vinogradov/, OAI/ and PrimeNumberTheoremAnd/).
+
+   The MIT License of that repository, which applies to the material listed above:
+
+       MIT License
+
+       Copyright (c) 2026 anaxia
+
+       Permission is hereby granted, free of charge, to any person obtaining a copy
+       of this software and associated documentation files (the "Software"), to deal
+       in the Software without restriction, including without limitation the rights
+       to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+       copies of the Software, and to permit persons to whom the Software is
+       furnished to do so, subject to the following conditions:
+
+       The above copyright notice and this permission notice shall be included in all
+       copies or substantial portions of the Software.
+
+       THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+       IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+       FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+       AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+       LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+       OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+       SOFTWARE.
+
+2. anaxia-research/Breakthrough-problems-3
+   https://github.com/anaxia-research/Breakthrough-problems-3
+   commit 46b2f31c3061236339af17978296ecf7bb283bcf
+   Copyright 2026 Deep Bhattacharjee and Ushashi Bhattacharya. Apache License 2.0.
+
+   - Vinogradov/EulerLog.lean: its lean/Vinogradov/EulerLog.lean, unchanged apart from the added header.
+   - Piltz/Lindelof/Disk.lean: the lemma norm_le_of_mem_ball of its lean/Vinogradov/Analytic.lean, moved to
+     the namespace LiouvilleEnergyRH.Mertens; statement and proof unchanged.
+   Both were taken through the companion project montgomery-vaughan (source 5), which ported them to
+   Lean 4.36.0 / Mathlib fc4f59e5; the header of Vinogradov/EulerLog.lean is that project's.
+
+3. OpenAI, the Lean library of https://github.com/openai/math (directory lean/OAI)
+   through the mirror https://github.com/creelie/math01-openAI,
+   commit adc7f1241b42e322a6451854ab7e4b4c146bf78a, and the copy in source 2. Apache License 2.0.
+
+   OAI/NumberTheory/DirichletL/LogarithmicControl.lean: one proof step changed for Lean 4.36.0 /
+   Mathlib fc4f59e5 by the companion project montgomery-vaughan (source 5), no statement; the header of
+   the file is that project's. No other OpenAI file is included.
+
+4. AlexKontorovich/PrimeNumberTheoremAnd
+   https://github.com/AlexKontorovich/PrimeNumberTheoremAnd
+   commit 471f10c8164d59ed782680c5cd5d884e632e43c9
+   Apache License 2.0; a copy of that repository's licence file is PrimeNumberTheoremAnd/LICENSE.
+   Copyright (c) 2024 James Sundstrom, (c) 2025 Stefan Kebekus, (c) 2026 Matteo Cipollina, (c) 2026 Robby
+   Sneiderman, as stated in the headers of the files; the files without a header are covered by that
+   repository's licence.
+
+   PrimeNumberTheoremAnd/Mathlib/ (62 files) is copied without change, through the companion project
+   zeta-moments (source 5). PrimeNumberTheoremAnd/README.md is that project's note on these files.
+
+5. The companion projects zeta-moments and montgomery-vaughan
+   Copyright 2026 Touko Ursin; Copyright 2026 Touko Ursin.
+   Apache License 2.0.
+
+   - ZetaMoments/ (22 files: Basic, ZeroBasics, TK/{GammaFactor,Hadamard,Toolkit,Xi}, PFb/Main,
+     DDa/{Main,Terms}, OSb/{Main,Triv}, EFa/{Blocks,Inversion,Main,MellinTsum,MellinZero,Pieces},
+     LZa/{Limits,Main,Path,Step1,Step2}) is copied without change, file headers included, from the
+     release tree of zeta-moments of 2026-11-30. These are the files that ZetaMoments.PFb.Main, DDa.Main,
+     OSb.Main, EFa.Main and LZa.Main import. Not included: the rest of zeta-moments, in particular its
+     ZetaMoments/Upstream.lean (its axiom), Soundararajan.lean and Statement.lean.
+   - montgomery-vaughan: the Lean 4.36.0 ports and headers named under sources 2 and 3.
+
+6. lsernau/grh-lean
+   https://github.com/lsernau/grh-lean
+   commit 72fead102f663d5c7a407964a13dc0cf9d977207
+   Copyright 2026 Anthropic, PBC. Apache License 2.0.
+
+   Piltz/Upstream.lean takes the name and type of one theorem, riemannHypothesis : RiemannHypothesis, from
+   grh/src/Main.lean, and declares it as an axiom (changed: the keyword theorem is replaced by axiom and
+   the proof is left out). No proof was copied.
+
+This product depends on, but does not include, Lean 4 (https://github.com/leanprover/lean4) and Mathlib
+(https://github.com/leanprover-community/mathlib4), both under the Apache License, Version 2.0, and
+Mathlib's dependencies. The build tool fetches them from their public repositories at the revisions pinned
+in lake-manifest.json: batteries, aesop, Qq, ProofWidgets4, import-graph, LeanSearchClient and plausible
+under the Apache License, Version 2.0, and Cli (leanprover/lean4-cli) under the MIT License (Copyright (c)
+2021 mhuisi).
+
+No source 1 to 6 has endorsed, or is affiliated with, this project.
+
+========================================================================
+NOTICE files of the sources above, reproduced as Apache License 2.0, section 4(d), requires (for source
+1, which is under the MIT License, for completeness). Their paths and their words "this package" /
+"this product" refer to the upstream packages, not to this tree. Sources 3 and 4 have no NOTICE file.
+========================================================================
+
+--- NOTICE of anaxia-research/lindelof-rh (commit 33c7ae7e) ---
+
+    averaged-chowla-grh
+    Copyright 2026 Deep Bhattacharjee and Ushashi Bhattacharya
+
+    The following parts are third-party or derived works under the Apache License,
+    Version 2.0 (LICENSE-APACHE):
+
+    Vinogradov.lean, Vinogradov/
+      From https://github.com/creelie/breakthrough-problems-3 (directory lean/),
+      by Deep Bhattacharjee. Changed here: the files that used the half-plane
+      `zeroFree` directly take it as an instance argument `[Fact Main.ZeroFree]`,
+      and Vinogradov/Final.lean and Vinogradov/EulerKronecker/Final.lean are
+      removed. The headers of Vinogradov/MRT.lean, Vinogradov/Riesz.lean,
+      Vinogradov/ContourShift.lean and Vinogradov/EulerLog.lean name the OpenAI
+      files they adapt.
+
+    OAI/NumberTheory/DirichletL/LogarithmicControl.lean
+      OpenAI, the Lean library of https://github.com/openai/math, unchanged.
+
+    PrimeNumberTheoremAnd/Mathlib/NumberTheory/Sieve/
+      https://github.com/AlexKontorovich/PrimeNumberTheoremAnd, commit
+      c39a751132c88b6e8080b74c74023fd95b3d8be0, the Selberg sieve by Arend
+      Mellendijk, copied unchanged.
+
+    LiouvilleEnergyRH/Closure.lean
+      The proofs are taken from L. Alpöge's Lean project (alpo.ge, November 2026)
+      and are his work.
+
+    LiouvilleEnergyRH/Mertens/Contour.lean
+      A generic form of Vinogradov/CharacterSums.lean (same argument, with the
+      L-function replaced by any Dirichlet series holomorphic on re s > 1/2).
+
+    LiouvilleEnergyRH/Mertens/ZetaBound.lean
+      Follows the Abel-integral argument of Vinogradov/MRT.lean (adapted from
+      OpenAI's library), applied to the sawtooth floor(t) - t.
+
+    ChowlaRH.lean, ChowlaRH/
+      From https://github.com/anaxia-research/chawla-rh, by Deep Bhattacharjee,
+      unchanged apart from building on Lean v4.34.1 and Mathlib v4.34.1.
+
+    LiouvilleEnergyRH/Lindelof/
+      New. Uses Mathlib's Hadamard three-lines theorem
+      (Mathlib/Analysis/Complex/Hadamard.lean, Apache 2.0).
+
+--- NOTICE of anaxia-research/Breakthrough-problems-3 (commit 46b2f31c) ---
+
+    The Pólya–Vinogradov inequality with log log q for all but q^ε characters
+    Copyright 2026 Deep Bhattacharjee and Ushashi Bhattacharya
+
+    This package is distributed under the Apache License, Version 2.0 (LICENSE).
+    It contains the following third-party Lean 4 sources, each under the Apache
+    License, Version 2.0, compiled unchanged except where stated.
+
+    lean/OAI/
+      OpenAI, the Lean library of https://github.com/openai/math (copied from the
+      mirror https://github.com/creelie/math01-openAI, commit
+      adc7f1241b42e322a6451854ab7e4b4c146bf78a, directory lean/OAI), restricted to
+      the import closure of OAI.NumberTheory.DirichletL.Nonvanishing.
+
+    lean/PrimeNumberTheoremAnd/
+      https://github.com/AlexKontorovich/PrimeNumberTheoremAnd, commit
+      c39a751132c88b6e8080b74c74023fd95b3d8be0, the files imported by lean/OAI/,
+      with OpenAI's patch for Lean v4.34.1 applied (the files here are the
+      patched ones). The four files
+      lean/PrimeNumberTheoremAnd/Mathlib/NumberTheory/Sieve/{AuxResults,Basic,
+      Selberg,SelbergBounds}.lean (the Selberg sieve, by Arend Mellendijk) are
+      copied unchanged from the same commit.
+
+    lean/RellichKondrachov/
+      https://github.com/abenenson/rellich-kondrachov, commit
+      70f85d4c1bf99c6e7d61e8be4daa6f3664d08d23, the files imported by lean/OAI/,
+      with OpenAI's patch for Lean v4.34.1 applied (the files here are the patched
+      ones).
+
+    lean/Vinogradov.lean, lean/Vinogradov/, lean/Axioms.lean, checks/, figures/
+    and run_all.sh are by Deep Bhattacharjee; paper/ is by Deep Bhattacharjee and
+    Ushashi Bhattacharya. The headers of Vinogradov/MRT.lean,
+    Vinogradov/Riesz.lean, Vinogradov/ContourShift.lean and
+    Vinogradov/EulerLog.lean name the OpenAI files they adapt.
+
+--- NOTICE of zeta-moments (release tree of 2026-11-30) ---
+
+    zeta-moments
+    Copyright 2026 Touko Ursin
+
+    This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+    This product includes the following third-party material.
+
+    1. PrimeNumberTheoremAnd/Mathlib/ (62 files) is copied without change from PrimeNumberTheoremAnd,
+       https://github.com/AlexKontorovich/PrimeNumberTheoremAnd, commit
+       471f10c8164d59ed782680c5cd5d884e632e43c9, licensed under the Apache License, Version 2.0. Copyright (c) 2024
+       James Sundstrom, (c) 2025 Stefan Kebekus, (c) 2026 Matteo Cipollina, (c) 2026 Robby Sneiderman, as stated in the
+       headers of the files; the files without a header are covered by that repository's licence, a copy of which is
+       PrimeNumberTheoremAnd/LICENSE. That repository has no NOTICE file.
+
+    2. ZetaMoments/Upstream.lean takes the name and type of one theorem, riemannHypothesis : RiemannHypothesis, from
+       grh/src/Main.lean of https://github.com/lsernau/grh-lean, commit 72fead102f663d5c7a407964a13dc0cf9d977207,
+       Copyright 2026 Anthropic, PBC, licensed under the Apache License, Version 2.0, and declares it as an axiom
+       (changed: the keyword theorem is replaced by axiom and the proof is left out). The NOTICE file of that work
+       (grh/NOTICE) reads:
+
+           GRH: a Lean 4 proof of the Generalized Riemann Hypothesis for Dirichlet L-functions (readable edition)
+           Copyright 2026 Anthropic, PBC
+
+           This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+           This product is a rewriting of Levent Alpöge's Lean proof (see README.md). src/Statements.lean and the names and
+           types of the five theorems in src/Main.lean are taken from that proof unchanged; lakefile.toml is adapted from it.
+
+           This product depends on, but does not include, Lean 4 (https://github.com/leanprover/lean4) and Mathlib
+           (https://github.com/leanprover-community/mathlib4), both under the Apache License, Version 2.0, and Mathlib's
+           dependencies. The build tool fetches Mathlib and its dependencies from their public repositories at the revisions
+           pinned in lake-manifest.json: batteries, aesop, Qq, ProofWidgets4, import-graph, LeanSearchClient and plausible
+           under the Apache License, Version 2.0, and Cli (leanprover/lean4-cli) under the MIT License (Copyright (c) 2021
+           mhuisi).
+
+           Some declarations, or parts of their proofs, adapt definitions, statements and proofs from Mathlib, with changes
+           (copyright the Mathlib authors, Apache License, Version 2.0).
+           See ATTRIBUTION.md.
+
+    3. The definition moment in ZetaMoments/Statement.lean follows RiemannZetaMoments.moment in
+       FormalConjectures/Paper/RiemannZetaMoments.lean of https://github.com/google-deepmind/formal-conjectures, commit
+       c0d98e1bb71da3e5788acea0b8486cb7494c3b7f, Copyright 2026 The Formal Conjectures Authors, licensed under the Apache
+       License, Version 2.0 (changed: names written out in full, spacing). That repository has no NOTICE file.
+
+    This product depends on, but does not include, Lean 4 (https://github.com/leanprover/lean4) and Mathlib
+    (https://github.com/leanprover-community/mathlib4), both under the Apache License, Version 2.0, and Mathlib's
+    dependencies. The build tool fetches them from their public repositories at the revisions pinned in
+    lake-manifest.json: batteries, aesop, Qq, ProofWidgets4, import-graph, LeanSearchClient and plausible under the
+    Apache License, Version 2.0, and Cli (leanprover/lean4-cli) under the MIT License (Copyright (c) 2021 mhuisi).
+
+--- NOTICE of lsernau/grh-lean, grh/NOTICE (commit 72fead10) ---
+
+    GRH: a Lean 4 proof of the Generalized Riemann Hypothesis for Dirichlet L-functions (readable edition)
+    Copyright 2026 Anthropic, PBC
+
+    This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+    This product is a rewriting of Levent Alpöge's Lean proof (see README.md). src/Statements.lean and the names and
+    types of the five theorems in src/Main.lean are taken from that proof unchanged; lakefile.toml is adapted from it.
+
+    This product depends on, but does not include, Lean 4 (https://github.com/leanprover/lean4) and Mathlib
+    (https://github.com/leanprover-community/mathlib4), both under the Apache License, Version 2.0, and Mathlib's
+    dependencies. The build tool fetches Mathlib and its dependencies from their public repositories at the revisions
+    pinned in lake-manifest.json: batteries, aesop, Qq, ProofWidgets4, import-graph, LeanSearchClient and plausible
+    under the Apache License, Version 2.0, and Cli (leanprover/lean4-cli) under the MIT License (Copyright (c) 2021
+    mhuisi).
+
+    Some declarations, or parts of their proofs, adapt definitions, statements and proofs from Mathlib, with changes
+    (copyright the Mathlib authors, Apache License, Version 2.0).
+    See ATTRIBUTION.md.

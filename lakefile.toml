@@ -1,0 +1,34 @@
+name = "PiltzDivisor"
+defaultTargets = ["Piltz"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+pp.unicode.fun = true
+
+# Lean 4.36.0 (lean-toolchain), Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+# Mathlib is the only Lake dependency.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+# Third-party files used by Piltz/Lindelof (see NOTICE): OAI/NumberTheory/DirichletL/LogarithmicControl.lean
+# (OpenAI) and Vinogradov/EulerLog.lean (anaxia-research/Breakthrough-problems-3), both Apache-2.0.
+[[lean_lib]]
+name = "OAI"
+
+[[lean_lib]]
+name = "Vinogradov"
+
+# Used by Piltz/Littlewood (see NOTICE): 62 files of PrimeNumberTheoremAnd (Apache-2.0, commit 471f10c8),
+# included unchanged, and 22 files of the companion project zeta-moments (Apache-2.0), included unchanged.
+# These four libraries have no root file; the default target `Piltz` builds what it imports from them.
+[[lean_lib]]
+name = "PrimeNumberTheoremAnd"
+
+[[lean_lib]]
+name = "ZetaMoments"
+
+[[lean_lib]]
+name = "Piltz"
